@@ -59,16 +59,16 @@ export function AppleHelloEffectJapanese({
       strokeLinejoin="round"
       style={{
         filter:
-          "drop-shadow(0 0 6px rgba(120, 230, 255, .75)) drop-shadow(0 0 18px rgba(60, 170, 255, .45))",
+          "drop-shadow(0 0 7px rgba(178, 151, 255, .42)) drop-shadow(0 0 18px rgba(122, 92, 246, .25))",
       }}
       role="img"
-      aria-label="こんにちは (Konnichiva)"
+      aria-label="こんにちは (Konnichiwa)"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
       <title>こんにちは</title>
-      {/* Text label below the animation: "Konnichiva" */}
+      {/* Text label below the animation: "Konnichiwa" */}
       <text
         x="257.5"
         y="105"
@@ -78,7 +78,7 @@ export function AppleHelloEffectJapanese({
         opacity="0.8"
         className="apple-hello-text-label"
       >
-        Konnichiva
+        Konnichiwa
       </text>
       {STROKE_GROUPS.map((strokes, groupIndex) => (
         <g

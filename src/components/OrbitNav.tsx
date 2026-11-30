@@ -1,8 +1,9 @@
 import { useState, type CSSProperties } from "react";
 import { Orbit, X } from "lucide-react";
-import { bodyDefs, type BodyDef } from "../three/bodyData";
+import { bodyDefs, orbitKinds, type BodyDef } from "../three/bodyData";
 import { scrollToSection, usePortfolioStore } from "../store/portfolioStore";
 import { audio } from "../lib/audio";
+import { TechLogoMark } from "./techLogos";
 
 interface Station {
   id: string;
@@ -13,11 +14,12 @@ interface Station {
 
 const STATIONS: Station[] = [
   { id: "sun", label: "SUN", color: "#fbbf24", bodies: [] },
-  { id: "moon", label: "MOON", color: "#94a3b8", bodies: bodyDefs.filter((b) => b.kind === "moon") },
-  { id: "projects", label: "PROJECTS", color: "#fb923c", bodies: bodyDefs.filter((b) => b.kind === "project") },
-  { id: "stacks", label: "STACKS", color: "#22d3ee", bodies: bodyDefs.filter((b) => b.kind === "built") },
-  { id: "foundation", label: "FOUNDATION", color: "#60a5fa", bodies: bodyDefs.filter((b) => b.kind === "foundation") },
-  { id: "exploring", label: "EXPLORING", color: "#a78bfa", bodies: bodyDefs.filter((b) => b.kind === "exploring") },
+  ...orbitKinds.map(({ id, label, color }) => ({
+    id,
+    label,
+    color,
+    bodies: bodyDefs.filter((body) => body.orbit === id),
+  })),
 ];
 
 export function OrbitNav() {
@@ -37,16 +39,11 @@ export function OrbitNav() {
       scrollToSection("home");
       return;
     }
-    if (def.kind === "moon") {
+    if (def.skill) {
+      setHoloCard({ kind: "skill", id: def.skill.name });
+      setFocusedBody(def.key);
+    } else {
       setAstronomyOpen(true);
-      return;
-    }
-    if (def.projectId) {
-      setHoloCard({ kind: "project", id: def.projectId });
-      setFocusedBody(def.key);
-    } else if (def.skillName) {
-      setHoloCard({ kind: "skill", id: def.skillName });
-      setFocusedBody(def.key);
     }
   };
 
@@ -55,7 +52,7 @@ export function OrbitNav() {
   const station = STATIONS.find((s) => s.id === open);
 
   return (
-    <div className="orbit-nav" role="navigation" aria-label="Orbit navigation">
+    <div className="orbit-nav" role="navigation" aria-label="Skill orbits">
       {open && station && (
         <div className="on-pop" role="menu">
           <div className="on-pop-head">
@@ -68,9 +65,10 @@ export function OrbitNav() {
             <div className="on-grid">
               {station.bodies.map((b) => (
                 <button key={b.key} className="on-chip" onClick={() => go(b)} role="menuitem" data-cursor-label="EXPLORE">
-                  <span className="on-dot" style={{ background: b.color, boxShadow: `0 0 8px ${b.color}` }} />
+                  {b.skill
+                    ? <TechLogoMark name={b.skill.name} size={14} />
+                    : <span className="on-dot" style={{ background: b.color }} />}
                   {b.name}
-                  {b.dwarf && <em>dwarf</em>}
                 </button>
               ))}
             </div>
@@ -102,8 +100,6 @@ export function OrbitNav() {
           </button>
         ))}
       </div>
-
-
     </div>
   );
 }

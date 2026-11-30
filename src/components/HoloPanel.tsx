@@ -5,6 +5,7 @@ import { usePortfolioStore } from "../store/portfolioStore";
 import { getProjectById } from "../data/projects";
 import { allSkills } from "../data/skills";
 import { audio } from "../lib/audio";
+import { TechLogoMark } from "./techLogos";
 
 export function HoloPanel() {
   const card = usePortfolioStore((s) => s.holoCard);
@@ -69,7 +70,7 @@ export function HoloPanel() {
 
             {project ? (
               <>
-                <div className="pp-kicker">PROJECT WORLD — {project.category.toUpperCase()}</div>
+                <div className="pp-kicker">PROJECT — {project.category.toUpperCase()}</div>
                 <h2>{project.title}</h2>
                 <span className="pp-status">● {project.status}</span>
                 <p className="muted" style={{ margin: 0, fontSize: "var(--text-base)", lineHeight: 1.7 }}>
@@ -136,7 +137,7 @@ export function HoloPanel() {
             ) : skill ? (
               <>
                 <div className="pp-kicker">SKILL BODY — {skill.tier.toUpperCase()} TIER</div>
-                <h2>{skill.name}</h2>
+                <h2 className="pp-skill-title"><TechLogoMark name={skill.name} size={30} />{skill.name}</h2>
                 <span className="pp-status" style={{ color: "var(--cyan)", borderColor: "rgba(34,211,238,0.35)" }}>
                   ● {skill.tier === "built" ? "BUILT WITH" : skill.tier === "foundation" ? "FOUNDATION" : "EXPLORING"}
                 </span>
@@ -144,15 +145,14 @@ export function HoloPanel() {
                   {skill.note}
                 </p>
                 <div className="pp-sections">
+                  {skill.confidence !== undefined && (
+                    <div className="pp-block">
+                      <h4>SELF-ASSESSED CONFIDENCE</h4>
+                      <p><strong>{Math.round(skill.confidence * 100)}%</strong> based on hands-on use.</p>
+                    </div>
+                  )}
                   <div className="pp-block">
-                    <h4>CONFIDENCE</h4>
-                <p>
-                  Confidence level: <strong>{Math.round(skill.confidence * 100)}%</strong> — how comfortable I am with this
-                  technology based on actual use, not a test score.
-                </p>
-                  </div>
-                  <div className="pp-block">
-                    <h4>SHIPPED IN</h4>
+                    <h4>PROJECT EXPERIENCE</h4>
                     {skill.projects.length ? (
                       <ul>
                         {skill.projects.map((p) => (

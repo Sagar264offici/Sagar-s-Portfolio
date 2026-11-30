@@ -14,9 +14,25 @@ import { OrbitCollider } from "./OrbitCollider";
 import { bodyDefs } from "./bodyData";
 import { usePortfolioStore } from "../store/portfolioStore";
 import { qualitySettings } from "../lib/device";
-import { clamp, smoothstep } from "../lib/utils";
 import { registerTooltipCamera } from "../components/PlanetTooltip";
 import { loadRealTexture, REAL_TEX } from "./realTextures";
+import { stepPlanets, SCROLL_SPIN_TURNS } from "./planetMotion";
+
+const TAU = Math.PI * 2;
+
+/* One frame callback drives every world. Orbital math, hover scale and
+   cloud spin are identical to the old per-planet useFrame hooks. */
+function PlanetDriver() {
+  useFrame((_, delta) => {
+    const st = usePortfolioStore.getState();
+    // manual spin: the ROTATE slider rotates the whole system on demand
+    const spin = (st.orbitSpin / 360) * TAU;
+    // scroll spin: motion comes from the worlds moving past the camera
+    const scrollSpin = st.reducedMotion ? 0 : st.scrollProgress * SCROLL_SPIN_TURNS * TAU;
+    stepPlanets(delta, spin, scrollSpin, st.hoveredPlanet, st.reducedMotion);
+  });
+  return null;
+}
 
 function CameraProbe() {
   const camera = useThree((s) => s.camera);
@@ -67,6 +83,7 @@ export function UniverseScene() {
       <Dust count={settings.dustCount} reduced={reduced} />
       <CareerSun />
       <OrbitRings />
+      <PlanetDriver />
       {bodyDefs.map((def) => (
         <Planet key={def.key} def={def} />
       ))}

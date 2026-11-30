@@ -1,22 +1,30 @@
-import { Braces, FileText } from "lucide-react";
+import { Box, Braces, FileText, Layers3, MonitorSmartphone, PlayCircle, Workflow } from "lucide-react";
 import {
+  siAndroid,
   siBlender,
   siC,
   siCplusplus,
   siCss,
   siDart,
   siFlutter,
+  siFramer,
   siGit,
   siGithub,
   siHtml5,
+  siHono,
   siJavascript,
   siLinux,
+  siMongodb,
   siNodedotjs,
+  siOpenjdk,
   siReact,
+  siThreedotjs,
   siTypescript,
   siUnity,
   siUpstash,
   siVercel,
+  siVite,
+  siWebgl,
 } from "simple-icons";
 
 interface BrandLogo {
@@ -44,12 +52,25 @@ const brandIcons: Record<string, BrandLogo> = {
   Dart: siDart,
   Unity: siUnity,
   Blender: siBlender,
+  "Three.js": siThreedotjs,
+  Android: siAndroid,
+  Java: siOpenjdk,
+  Hono: siHono,
+  MongoDB: siMongodb,
+  Vite: siVite,
+  "Framer Motion": siFramer,
+  WebGL: siWebgl,
 };
 
 /* things that aren't a brand — clean glyph fallbacks */
-const genericIcons: Record<string, "docs" | "api"> = {
-  "Technical Documentation": "docs",
-  "REST APIs": "api",
+const genericIcons: Record<string, typeof FileText> = {
+  "Technical Documentation": FileText,
+  "REST APIs": Braces,
+  Media3: PlayCircle,
+  "Responsive Design": MonitorSmartphone,
+  "State-Driven UI": Workflow,
+  "React Three Fiber": Box,
+  Zustand: Layers3,
 };
 
 function isDark(hex: string): boolean {
@@ -70,8 +91,6 @@ export function TechLogoMark({ name, size = 14 }: { name: string; size?: number 
       </svg>
     );
   }
-  const generic = genericIcons[name];
-  if (generic === "docs") return <FileText size={size * 0.85} style={{ color: "var(--cyan)" }} aria-label={name} />;
-  if (generic === "api") return <Braces size={size * 0.85} style={{ color: "var(--cyan)" }} aria-label={name} />;
-  return null;
+  const Glyph = genericIcons[name];
+  return Glyph ? <Glyph size={size} style={{ color: "var(--cyan)" }} aria-label={name} /> : null;
 }
