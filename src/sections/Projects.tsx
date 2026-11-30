@@ -39,19 +39,19 @@ export function Projects() {
   const openDetail = (id: string) => {
     audio.blip("select");
     setHoloCard({ kind: "project", id });
-    setFocusedBody(`project:${id}`);
+    setFocusedBody(null);
   };
 
   return (
     <section id="projects" className="section" style={{ alignItems: "flex-start" }}>
       <div className="section-inner">
         <motion.div {...fadeUp} className="section-head">
-          <span className="eyebrow">PROJECT UNIVERSE — MODE C: HR QUICK VIEW</span>
+          <span className="eyebrow">SELECTED WORK</span>
           <h2 className="h-xl" style={{ marginTop: 14 }}>
             {projects.length} projects, <span className="text-grad">all shipped</span>
           </h2>
           <p className="section-sub">
-            Every project here is deployed live — most with public source code on GitHub. Click any card (or its planet in 3D) to open the details.
+            Every project here is deployed live — most with public source code on GitHub. Select any card to open the details.
           </p>
         </motion.div>
 

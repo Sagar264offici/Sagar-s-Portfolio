@@ -484,42 +484,32 @@
 }
 
 /* ══════════════════════ PLANET CHIPS (3D) ══════════════════════ */
-.planet-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  color: var(--text);
-  /* Solid fill on purpose: these chips re-render every frame via drei Html
-     above the live WebGL canvas, and backdrop-filter would force a blur
-     pass per chip per frame. */
-  background: #06090f;
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  padding: 4px 10px;
-  white-space: nowrap;
-  text-transform: uppercase;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
-}
-.planet-chip svg {
-  flex-shrink: 0;
-}
-
-/* brand-logo badge on tech-stack planets — a clean glass coin, not a label */
 .tech-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
-  /* Opaque coin — same perf rationale as .planet-chip above. */
-  background: radial-gradient(circle at 32% 26%, #232b3d, #06090f 72%);
+  background: radial-gradient(circle at 32% 26%, #263349, #080c16 72%);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 62%);
 }
 
-.tech-chip svg {
-  display: block;
+.tech-chip-major {
+  width: 46px;
+  height: 46px;
+}
+
+.pp-skill-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pp-skill-title svg,
+.sr-name svg,
+.on-chip svg {
+  flex-shrink: 0;
 }
 
 /* ══════════════════════ PROJECTS ══════════════════════ */

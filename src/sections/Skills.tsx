@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { TechLogoMark } from "../components/techLogos";
+import { skillBodyKey } from "../three/bodyData";
 import { skillCategories } from "../data/skills";
 import { usePortfolioStore } from "../store/portfolioStore";
 
@@ -39,19 +41,20 @@ export function Skills() {
             data-cursor-label="INSPECT"
             onClick={() => {
               setHoloCard({ kind: "skill", id: skill.name });
-              setFocusedBody(`skill:${cat.id}:${skill.name}`);
+              setFocusedBody(skillBodyKey(skill.name));
             }}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 setHoloCard({ kind: "skill", id: skill.name });
-                setFocusedBody(`skill:${cat.id}:${skill.name}`);
+                setFocusedBody(skillBodyKey(skill.name));
               }
             }}
           >
             <span className="sr-name">
+              <TechLogoMark name={skill.name} size={15} />
               {skill.name}
-              <span className="conf">{Math.round(skill.confidence * 100)}%</span>
+              {skill.confidence !== undefined && <span className="conf">{Math.round(skill.confidence * 100)}%</span>}
             </span>
             <span className="sr-note">{skill.note}</span>
           </div>
@@ -69,9 +72,8 @@ export function Skills() {
             What I've shipped with <span className="text-grad">vs what I'm learning</span>
           </h2>
           <p className="section-sub">
-            In the 3D universe, orbit distance and size reflect how confident I am with each technology — not a test
-            score, just an honest mapping. Skills I've used in real projects are brighter and closer. Skills I'm still
-            learning are smaller and further out. Click any skill row to see the details.
+            My main technologies sit on the inner orbit. The outer orbits cover the tools I build with, my foundations,
+            and what I’m learning. Select any skill to see how I use it.
           </p>
         </motion.div>
 
@@ -82,10 +84,6 @@ export function Skills() {
               {c.label}
             </div>
           ))}
-          <div className="lg-item">
-            <span className="lg-dot" style={{ background: "#7d8597", boxShadow: "0 0 10px rgba(125,133,151,0.6)" }} />
-            Dwarf planets (no shipped project yet)
-          </div>
         </div>
 
         <div className="skills-grid">

@@ -3,8 +3,6 @@ import * as THREE from "three";
 import { usePortfolioStore } from "../store/portfolioStore";
 import { getPlanetPosition } from "../three/planetRegistry";
 import { findBody } from "../three/bodyData";
-import { allSkills } from "../data/skills";
-import { getProjectById } from "../data/projects";
 
 let camRef: THREE.Camera | null = null;
 export function registerTooltipCamera(cam: THREE.Camera) {
@@ -12,11 +10,9 @@ export function registerTooltipCamera(cam: THREE.Camera) {
 }
 
 const tierLabel: Record<string, string> = {
-  project: "PROJECT",
   built: "BUILT WITH",
   foundation: "FOUNDATION",
   exploring: "EXPLORING",
-  moon: "SPECIAL",
 };
 
 // scratch vector — the tooltip tracks every frame while hovering
@@ -24,25 +20,30 @@ const _projVec = new THREE.Vector3();
 
 export function PlanetTooltip() {
   const hovered = usePortfolioStore((s) => s.hoveredPlanet);
+  const overlayOpen = usePortfolioStore((s) => Boolean(s.holoCard) || s.astronomyOpen);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // The tooltip only exists while a planet is hovered, so only then is
+    // there a projection to track. Without this guard the loop ran forever
+    // in the background, doing nothing.
+    if (!hovered || overlayOpen) return;
     let raf = 0;
     const loop = () => {
       const el = root.current;
       if (el) {
-        if (hovered && camRef) {
-          const v = getPlanetPosition(hovered);
-          if (v) {
-            const vec = _projVec.copy(v).project(camRef);
-            if (vec.z < 1) {
-              const x = ((vec.x + 1) / 2) * window.innerWidth;
-              const y = ((-vec.y + 1) / 2) * window.innerHeight;
-              el.style.opacity = "1";
-              el.style.transform = `translate(${x + 16}px, ${y - 12}px) translateY(-50%)`;
-              raf = requestAnimationFrame(loop);
-              return;
-            }
+        const v = camRef ? getPlanetPosition(hovered) : undefined;
+        if (v && camRef) {
+          const vec = _projVec.copy(v).project(camRef);
+          if (Math.abs(vec.z) < 1 && Math.abs(vec.x) <= 1 && Math.abs(vec.y) <= 1) {
+            const x = ((vec.x + 1) / 2) * window.innerWidth;
+            const y = ((-vec.y + 1) / 2) * window.innerHeight;
+            const left = x + el.offsetWidth + 32 > window.innerWidth ? x - el.offsetWidth - 16 : x + 16;
+            const top = Math.max(12, Math.min(y - el.offsetHeight / 2, window.innerHeight - el.offsetHeight - 12));
+            el.style.opacity = "1";
+            el.style.transform = `translate(${Math.max(12, left)}px, ${top}px)`;
+            raf = requestAnimationFrame(loop);
+            return;
           }
         }
         el.style.opacity = "0";
@@ -51,15 +52,14 @@ export function PlanetTooltip() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [hovered]);
+  }, [hovered, overlayOpen]);
 
-  if (!hovered) return null;
+  if (!hovered || overlayOpen) return null;
 
   const def = findBody(hovered);
   if (!def) return null;
 
-  const project = def.projectId ? getProjectById(def.projectId) : undefined;
-  const skill = def.skillName ? allSkills.find((s) => s.name === def.skillName) : undefined;
+  const skill = def.skill;
 
   return (
     <div
@@ -79,32 +79,23 @@ export function PlanetTooltip() {
         className="glass"
         style={{
           padding: "12px 16px",
-          minWidth: 190,
+          width: "max-content",
+          maxWidth: "min(260px, calc(100vw - 24px))",
           background: "rgba(8,11,18,0.88)",
           borderRadius: 10,
         }}
       >
-        <div className="mono" style={{ fontSize: 9, letterSpacing: "0.24em", color: def.color, textTransform: "uppercase" }}>
-          {def.dwarf ? "DWARF PLANET — " : ""}{tierLabel[def.kind]} — {def.note}
+        <div className="mono" style={{ fontSize: 11, letterSpacing: "0.14em", color: def.color, textTransform: "uppercase" }}>
+          {skill ? tierLabel[skill.tier] : "ASTRONOMY"}
         </div>
         <div style={{ fontWeight: 600, fontSize: 14, marginTop: 4 }}>{def.name}</div>
         {skill && (
-          <div className="mono" style={{ fontSize: 10, color: "var(--text-2)", marginTop: 4 }}>
+          <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 6, lineHeight: 1.5 }}>
             {skill.note}
           </div>
         )}
-        {skill && skill.projects.length > 0 && (
-          <div className="mono" style={{ fontSize: 9, color: "var(--cyan)", marginTop: 4, letterSpacing: "0.06em" }}>
-            {skill.projects.slice(0, 2).join(" · ")}
-          </div>
-        )}
-        {project && (
-          <div className="mono" style={{ fontSize: 10, color: "var(--text-2)", marginTop: 4 }}>
-            {project.technologies.slice(0, 3).join(" · ")}
-          </div>
-        )}
-        <div className="mono" style={{ fontSize: 9, color: "var(--text-3)", marginTop: 6, letterSpacing: "0.14em" }}>
-          CLICK TO INSPECT
+        <div className="mono" style={{ fontSize: 10, color: "var(--text-2)", marginTop: 8, letterSpacing: "0.14em" }}>
+          {skill ? "SELECT TO INSPECT" : "OPEN ASTRONOMY"}
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ export interface Skill {
   tier: SkillTier;
   note: string;
   projects: string[];
-  confidence: number; // 0..1 — drives visual scale, honestly mapped
+  confidence?: number; // self-assessed, from 0 to 1
 }
 
 export interface SkillCategory {
@@ -74,6 +74,19 @@ export const skillCategories: SkillCategory[] = [
         projects: [],
         confidence: 0.68,
       },
+      { name: "Three.js", tier: "built", note: "Built interactive 3D scenes and cameras for the cricket simulation and this portfolio.", projects: ["Cricket Field Simulation", "Sagar Pathak Portfolio"] },
+      { name: "Android", tier: "built", note: "Built the Android music experience for NightLight.", projects: ["NightLight"] },
+      { name: "Java", tier: "built", note: "Used for the Android side of NightLight.", projects: ["NightLight"] },
+      { name: "Media3", tier: "built", note: "Used for media playback in NightLight.", projects: ["NightLight"] },
+      { name: "Hono", tier: "built", note: "Used in the NightLight web stack.", projects: ["NightLight"] },
+      { name: "MongoDB", tier: "built", note: "Used in the NightLight data stack.", projects: ["NightLight"] },
+      { name: "Responsive Design", tier: "built", note: "Built layouts that adapt to phones and desktops.", projects: ["Rishikesh Greens Cafe", "Sagar Web Package"] },
+      { name: "State-Driven UI", tier: "built", note: "Used live application state to drive quiz screens and scores.", projects: ["SPDC Quiz Battle"] },
+      { name: "Vite", tier: "built", note: "Used for local development and production builds for this portfolio.", projects: ["Sagar Pathak Portfolio"] },
+      { name: "React Three Fiber", tier: "built", note: "Used to build and manage the 3D universe with React components.", projects: ["Sagar Pathak Portfolio"] },
+      { name: "Zustand", tier: "built", note: "Used to manage shared state for navigation, preferences, and planet selection.", projects: ["Sagar Pathak Portfolio"] },
+      { name: "Framer Motion", tier: "built", note: "Used to animate portfolio sections and panels.", projects: ["Sagar Pathak Portfolio"] },
+      { name: "WebGL", tier: "built", note: "Used for real-time rendering in the interactive universe.", projects: ["Sagar Pathak Portfolio"] },
     ],
   },
   {

@@ -82,7 +82,7 @@ export function Terminal() {
         window.setTimeout(() => scrollToSection("skills"), 120);
         break;
       case "projects":
-        out("> Traveling to project orbits…", "t-out-cyan");
+        out("> Traveling to projects section…", "t-out-cyan");
         setTerminalOpen(false);
         window.setTimeout(() => scrollToSection("projects"), 120);
         break;

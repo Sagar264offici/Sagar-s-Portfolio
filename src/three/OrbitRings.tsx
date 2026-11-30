@@ -13,7 +13,7 @@ export function OrbitRings() {
           <meshBasicMaterial
             color={r.color}
             transparent
-            opacity={r.kind === "project" ? 0.4 : r.kind === "moon" ? 0.22 : 0.16}
+            opacity={r.id === "major" ? 0.38 : 0.18}
             side={THREE.DoubleSide}
             depthWrite={false}
           />

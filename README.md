@@ -1,7 +1,7 @@
 # Sagar Pathak — The Career Universe
 
 An interactive 3D developer portfolio that presents Sagar's career as a solar system:
-a career sun, orbiting project worlds, skill planets, a GitHub data archive, a working
+a career sun, orbiting skill planets, a GitHub data archive, a working
 terminal, easter eggs, and a generated 3D avatar. **Not** a template portfolio.
 
 > "I build things that shouldn't be this interactive."
@@ -70,9 +70,8 @@ present → **DOWNLOAD RESUME**. No code changes needed when the PDF is added.
 
 ## Features
 
-- **Cinematic boot** — loader with real staged progress, skippable intro, remembered in localStorage
-- **Career solar system** — sun, 5 project planets, skill orbits (built/foundation/exploring
-  visually distinguished by proximity, size and brightness), clickable planets with holographic briefings
+- **Cinematic boot** — handwritten greetings in English, Hindi and Japanese
+- **Career solar system** — sun, astronomy moon and logo-marked skill planets with interactive details
 - **Generated 3D avatar** — black-frame glasses, short hair, graphite outfit, eye tracking,
   breathing idle; built from primitives — no photograph is used anywhere
 - **GitHub intelligence** — live public API data (repos + activity), contribution wall,
