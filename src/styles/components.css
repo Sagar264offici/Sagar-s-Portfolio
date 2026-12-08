@@ -304,6 +304,163 @@
   transform: scale(1);
 }
 
+<<<<<<< HEAD
+=======
+/* ══════════════════════ LOADER / INTRO ══════════════════════ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  place-items: center;
+  background: #050817;
+  transition: opacity 330ms ease, visibility 330ms;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.l-pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.l-greeting {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.l-ink {
+  position: relative;
+  width: min(100%, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.l-ink video,
+.l-ink canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.l-ink video {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.l-ink canvas,
+.l-hindi {
+  filter: drop-shadow(0 0 18px rgba(177, 204, 255, 0.35));
+}
+
+.l-hindi {
+  display: block;
+  width: min(58vw, 455px);
+  max-height: 46vh;
+  color: #f5eee0;
+}
+
+.l-word {
+  color: #f5eee0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 12vw, 7rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.loader-reduced {
+  background: #10100f;
+  transition: none;
+}
+
+.loader .l-skip {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: max(24px, env(safe-area-inset-right));
+  color: #d4d6e5;
+  background: #0b0e1a;
+  border: 1px solid var(--line-strong);
+  padding: 11px 17px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.loader .l-skip:hover {
+  color: white;
+  border-color: var(--cyan);
+}
+
+/* Intro cinematic */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-loader) + 1);
+  background: #020308;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--sp-4);
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro .i-line {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 2.4vw, 1.05rem);
+  letter-spacing: 0.26em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  min-height: 1.6em;
+}
+
+.intro .i-line.done {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.4s var(--ease-out);
+}
+
+.intro .i-line.final {
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.6);
+}
+
+.intro .i-skip {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--text-3);
+  background: none;
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  border-radius: 99px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+>>>>>>> 228bdbd (hacakthon added)
 /* ══════════════════════ HERO ══════════════════════ */
 .hero {
   position: relative;
@@ -484,42 +641,32 @@
 }
 
 /* ══════════════════════ PLANET CHIPS (3D) ══════════════════════ */
-.planet-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  color: var(--text);
-  /* Solid fill on purpose: these chips re-render every frame via drei Html
-     above the live WebGL canvas, and backdrop-filter would force a blur
-     pass per chip per frame. */
-  background: #06090f;
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  padding: 4px 10px;
-  white-space: nowrap;
-  text-transform: uppercase;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
-}
-.planet-chip svg {
-  flex-shrink: 0;
-}
-
-/* brand-logo badge on tech-stack planets — a clean glass coin, not a label */
 .tech-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
-  /* Opaque coin — same perf rationale as .planet-chip above. */
-  background: radial-gradient(circle at 32% 26%, #232b3d, #06090f 72%);
+  background: radial-gradient(circle at 32% 26%, #263349, #080c16 72%);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 62%);
 }
 
-.tech-chip svg {
-  display: block;
+.tech-chip-major {
+  width: 46px;
+  height: 46px;
+}
+
+.pp-skill-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pp-skill-title svg,
+.sr-name svg,
+.on-chip svg {
+  flex-shrink: 0;
 }
 
 /* ══════════════════════ PROJECTS ══════════════════════ */

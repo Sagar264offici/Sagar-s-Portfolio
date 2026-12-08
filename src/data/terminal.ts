@@ -6,7 +6,7 @@ export interface TerminalCommand {
 export const terminalCommands: TerminalCommand[] = [
   { command: "whoami", description: "Who is behind this universe?" },
   { command: "skills", description: "View the skill solar system" },
-  { command: "projects", description: "Travel to the project orbits" },
+  { command: "projects", description: "Travel to the projects section" },
   { command: "github", description: "Open the GitHub data archive" },
   { command: "education", description: "Academic trajectory" },
   { command: "contact", description: "Open the contact system" },

@@ -1,0 +1,50 @@
+.section.hackathons {
+  min-height: auto;
+}
+
+.hackathons-head {
+  max-width: 54rem;
+}
+
+.hackathons-head .eyebrow {
+  margin: 0;
+}
+
+.hackathons-title {
+  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  line-height: 1.33;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.hackathons-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-4);
+}
+
+.hackathons-photo {
+  display: grid;
+  align-content: start;
+  margin: 0;
+  overflow: hidden;
+}
+
+.hackathons-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hackathons-photo figcaption {
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 620px) {
+  .hackathons-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

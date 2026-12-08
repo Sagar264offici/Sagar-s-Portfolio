@@ -17,6 +17,7 @@ import { GitHubSection } from "./sections/GitHubSection";
 import { Journey } from "./sections/Journey";
 import { Hobbies } from "./sections/Hobbies";
 import { Contact } from "./sections/Contact";
+import { Hackathons } from "./sections/Hackathons";
 import { Footer } from "./sections/Footer";
 import { WarpDrive } from "./components/WarpDrive";
 import { useLenis } from "./hooks/useLenis";
@@ -161,6 +162,7 @@ export default function App() {
         <Journey />
         <Hobbies />
         <Contact />
+        <Hackathons />
         <Footer />
         <WarpDrive />
       </main>

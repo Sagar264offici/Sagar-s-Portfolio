@@ -23,17 +23,13 @@ export function FallbackBackground({ fadeOut = false }: FallbackBackgroundProps)
       });
     }
 
+    // The glow never changes with time, so build the gradient once per
+    // resize instead of re-creating it on every animated frame.
+    let glow: CanvasGradient | null = null;
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-    };
-
-    const draw = () => {
-      ctx.fillStyle = "#05060a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // soft sun glow top-left-ish
-      const g = ctx.createRadialGradient(
+      glow = ctx.createRadialGradient(
         canvas.width * 0.28,
         canvas.height * 0.32,
         0,
@@ -41,14 +37,30 @@ export function FallbackBackground({ fadeOut = false }: FallbackBackgroundProps)
         canvas.height * 0.32,
         canvas.width * 0.4
       );
-      g.addColorStop(0, "rgba(251,146,60,0.10)");
-      g.addColorStop(0.5, "rgba(124,45,18,0.05)");
-      g.addColorStop(1, "rgba(5,6,10,0)");
-      ctx.fillStyle = g;
+      glow.addColorStop(0, "rgba(251,146,60,0.10)");
+      glow.addColorStop(0.5, "rgba(124,45,18,0.05)");
+      glow.addColorStop(1, "rgba(5,6,10,0)");
+    };
+
+    const draw = () => {
+      ctx.fillStyle = "#05060a";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      // soft sun glow top-left-ish
+      if (glow) {
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      const now = performance.now();
       for (const s of stars) {
+<<<<<<< HEAD
         const tw = 0.5 + Math.sin(s.x * 100) * 0.2;
+=======
+        s.y += s.speed * 0.016 * 60 * 0.001;
+        if (s.y > 1.02) s.y = -0.02;
+        const tw = 0.5 + Math.sin((s.x * 100 + now * 0.001 * s.speed * 200) % (Math.PI * 2)) * 0.35;
+>>>>>>> 228bdbd (hacakthon added)
         ctx.globalAlpha = 0.35 + tw * 0.5;
         ctx.fillStyle = s.c;
         ctx.beginPath();

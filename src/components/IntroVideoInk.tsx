@@ -1,0 +1,68 @@
+import { useEffect, useRef } from "react";
+
+interface IntroVideoInkProps {
+  src: string;
+  label: string;
+  playbackRate: number;
+  onComplete: () => void;
+}
+
+export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVideoInkProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas) return;
+
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+
+    const { width, height } = canvas;
+    let frame = 0;
+    let lastTime = -1;
+
+    // The reference video has a dark baked-in background. Use luminance
+    // as an alpha matte so the live portfolio shows through the lettering.
+    const draw = () => {
+      if (video.readyState >= 2 && video.currentTime !== lastTime) {
+        lastTime = video.currentTime;
+        ctx.drawImage(video, 0, 0, width, height);
+        const image = ctx.getImageData(0, 0, width, height);
+        const pixels = image.data;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const luma = (pixels[i] * 54 + pixels[i + 1] * 183 + pixels[i + 2] * 19) / 256;
+          pixels[i] = 245;
+          pixels[i + 1] = 238;
+          pixels[i + 2] = 224;
+          pixels[i + 3] = (luma - 40) * 1.36;
+        }
+        ctx.putImageData(image, 0, 0);
+      }
+      if (!video.ended) frame = requestAnimationFrame(draw);
+    };
+
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [src]);
+
+  return (
+    <div className="l-ink" role="img" aria-label={label}>
+      <video
+        ref={videoRef}
+        src={src}
+        autoPlay
+        muted
+        playsInline
+        aria-hidden="true"
+        onLoadedMetadata={(event) => {
+          event.currentTarget.playbackRate = playbackRate;
+        }}
+        onEnded={onComplete}
+        onError={onComplete}
+      />
+      <canvas ref={canvasRef} width={640} height={360} aria-hidden="true" />
+    </div>
+  );
+}
