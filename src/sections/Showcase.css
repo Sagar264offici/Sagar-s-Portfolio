@@ -529,3 +529,19 @@ html[data-reduced="1"] .browser-cta,
 html[data-reduced="1"] .capability-card {
   transition: none !important;
 }
+
+/* Static, clickable front-page preview: no iframe or second JS runtime. */
+.package-preview { display:block; color:#f7f8fc; text-decoration:none; background-color:#080d19; background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px); background-size:38px 38px; padding:clamp(16px,3vw,34px); }
+.package-preview-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0b1120; border:1px solid #252d3c; border-radius:99px; padding:14px 20px; font-size:12px; }
+.package-preview-nav strong span,.package-preview-copy h3 span,.package-preview-tagline em { color:#fbc65a; }
+.package-preview-nav > span { color:#cbd5e1; }
+.package-preview-hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(16px,3vw,36px); align-items:center; padding:clamp(20px,4vw,52px) 0 12px; }
+.package-preview-copy { min-width:0; }
+.package-preview-kicker { display:inline-block; color:#67e8f9; font-size:clamp(8px,1vw,11px); letter-spacing:.14em; margin-bottom:16px; }
+.package-preview-copy h3 { font-size:clamp(1.5rem,4.4vw,4rem); line-height:1; letter-spacing:-.04em; margin:0 0 16px; }
+.package-preview-copy p { color:#cbd5e1; line-height:1.55; font-size:clamp(.8rem,1.3vw,1rem); margin:0 0 16px; }
+.package-preview-copy .package-preview-tagline { color:#fff; font-size:clamp(1rem,2.2vw,1.7rem); }
+.package-preview-action { display:inline-flex; align-items:center; gap:8px; border-radius:99px; background:#fbc65a; color:#101018; font-weight:700; padding:11px 18px; font-size:13px; }
+.package-preview-hero img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:20px; border:1px solid #334155; }
+.package-preview:focus-visible { outline:2px solid #67e8f9; outline-offset:-4px; }
+@media(max-width:640px){.package-preview-nav > span{display:none}.package-preview-hero{grid-template-columns:1fr}.package-preview-hero img{max-width:320px; margin:auto}.package-preview-copy h3{font-size:clamp(1.8rem,8vw,3rem)}}

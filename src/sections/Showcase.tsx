@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -12,7 +11,6 @@ import {
   Palette,
   Plug,
   Rocket,
-  RotateCcw,
   Smartphone,
   Sparkles,
   Zap,
@@ -23,9 +21,6 @@ import { audio } from "../lib/audio";
 import "./Showcase.css";
 
 export const LIVE_SITE_URL = "https://sagar-web-package.vercel.app/";
-const IFRAME_TIMEOUT_MS = 9000;
-
-type FrameState = "loading" | "live" | "fallback";
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -99,81 +94,9 @@ function openLive() {
 }
 
 export function Showcase() {
-  const [frameState, setFrameState] = useState<FrameState>("loading");
-  const [frameReady, setFrameReady] = useState(false);
-  const [frameKey, setFrameKey] = useState(0);
-  const timer = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const storeReduced = usePortfolioStore((s) => s.reducedMotion);
   const still = reduceMotion || storeReduced;
-  const frameRef = useRef<HTMLDivElement>(null);
-
-  // The live site is an enhancement, not critical content. Do not download
-  // its separate React bundle/images during the initial page load.
-  useEffect(() => {
-    const target = frameRef.current?.parentElement;
-    if (!target) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setFrameReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "500px 0px" }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
-
-  // If the embed never confirms a load (X-Frame-Options / CSP / network),
-  // settle into the designed fallback view — never a broken iframe.
-  useEffect(() => {
-    if (!frameReady || frameState !== "loading") return;
-    timer.current = window.setTimeout(() => {
-      setFrameState((s) => (s === "loading" ? "fallback" : s));
-    }, IFRAME_TIMEOUT_MS);
-    return () => {
-      if (timer.current) window.clearTimeout(timer.current);
-    };
-  }, [frameReady, frameState, frameKey]);
-
-  const handleLoad = useCallback(() => {
-    if (timer.current) window.clearTimeout(timer.current);
-    // Small settle delay so the skeleton cross-fades instead of flashing.
-    window.setTimeout(() => setFrameState("live"), 450);
-  }, []);
-
-  const handleError = useCallback(() => {
-    if (timer.current) window.clearTimeout(timer.current);
-    setFrameState("fallback");
-  }, []);
-
-  const retry = useCallback(() => {
-    audio.blip("click");
-    setFrameState("loading");
-    setFrameKey((k) => k + 1);
-  }, []);
-
-  // Restrained parallax on the browser frame (fine pointer + motion OK only).
-  const handleFrameMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      const el = frameRef.current;
-      if (!el || still) return;
-      if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty("--px", `${(px * 7).toFixed(2)}px`);
-      el.style.setProperty("--py", `${(py * 6).toFixed(2)}px`);
-    },
-    [still]
-  );
-
-  const resetFrameMove = useCallback(() => {
-    frameRef.current?.style.setProperty("--px", "0px");
-    frameRef.current?.style.setProperty("--py", "0px");
-  }, []);
 
   const anim = (delay = 0) =>
     still
@@ -217,10 +140,8 @@ export function Showcase() {
                 transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
               })}
           className="browser-wrap"
-          onMouseMove={handleFrameMove}
-          onMouseLeave={resetFrameMove}
         >
-          <div ref={frameRef} className="browser-frame">
+          <div className="browser-frame">
             {/* browser chrome */}
             <div className="browser-bar">
               <span className="traffic" aria-hidden>
@@ -243,69 +164,19 @@ export function Showcase() {
               </button>
             </div>
 
-            {/* viewport */}
-            <div className="browser-view">
-              {frameState === "loading" && (
-                <div className="browser-skeleton" aria-hidden>
-                  <div className="sk-hero shimmer" />
-                  <div className="sk-row">
-                    <div className="sk-card shimmer" />
-                    <div className="sk-card shimmer" />
-                    <div className="sk-card shimmer" />
-                  </div>
-                  <div className="sk-lines shimmer" />
-                  <p className="sk-label mono">
-                    <span className="sk-pulse" /> LOADING LIVE EXPERIENCE…
-                  </p>
+            <a className="package-preview" href={LIVE_SITE_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit Sagar Web Development Packages in a new tab" onClick={() => audio.blip("select")} data-cursor-label="OPEN">
+              <div className="package-preview-nav" aria-hidden="true"><strong>SP <span>• PACKAGES</span></strong><span>Packages · Foundation · Growth · Contact</span></div>
+              <div className="package-preview-hero">
+                <div className="package-preview-copy">
+                  <span className="package-preview-kicker">SAGAR PATHAK • WEB DEVELOPMENT • 01</span>
+                  <h3>WEB<br />DEVELOPMENT<br /><span>PACKAGES</span></h3>
+                  <p className="package-preview-tagline">Websites <em>built to work.</em></p>
+                  <p>Professional websites for businesses, institutes and creators, designed for clarity, speed and real-world use.</p>
+                  <span className="package-preview-action">View packages <ArrowUpRight size={16} aria-hidden /></span>
                 </div>
-              )}
-
-              {frameReady && frameState !== "fallback" && (
-                <iframe
-                  key={frameKey}
-                  src={LIVE_SITE_URL}
-                  title="Sagar Web Package — live website"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                  onLoad={handleLoad}
-                  onError={handleError}
-                  style={{ opacity: frameState === "live" ? 1 : 0 }}
-                  tabIndex={frameState === "live" ? 0 : -1}
-                  aria-hidden={frameState !== "live"}
-                />
-              )}
-
-              {frameState === "fallback" && (
-                <div className="browser-fallback">
-                  <span className="eyebrow">LIVE WEBSITE</span>
-                  <h3>Sagar Web Package</h3>
-                  <p>Explore the complete web-development package experience.</p>
-                  <button className="btn btn-primary" onClick={openLive} data-cursor-label="LAUNCH">
-                    OPEN LIVE WEBSITE <ArrowUpRight size={14} aria-hidden />
-                  </button>
-                  <div className="fallback-meta">
-                    <span className="chip">
-                      <span className="dot" /> LIVE • OPEN IN NEW TAB
-                    </span>
-                    <button className="fallback-retry mono" onClick={retry} data-cursor-label="RETRY">
-                      <RotateCcw size={11} aria-hidden /> TRY EMBED AGAIN
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* floating hover CTA — also the click target to open live */}
-              <button
-                className="browser-cta"
-                onClick={openLive}
-                aria-label="Explore live website in a new tab"
-                data-cursor-label="EXPLORE"
-                tabIndex={frameState === "loading" ? -1 : 0}
-              >
-                EXPLORE LIVE <ArrowUpRight size={15} aria-hidden />
-              </button>
-            </div>
+                <img src="https://sagar-web-package.vercel.app/portrait.png" alt="Sagar Pathak with a glowing sphere of web technologies" loading="lazy" decoding="async" width={640} height={640} />
+              </div>
+            </a>
           </div>
 
           <div className="browser-caption">
