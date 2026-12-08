@@ -10,6 +10,8 @@ interface IntroVideoInkProps {
 export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVideoInkProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const completed = useRef(false);
+  const finish = () => { if (!completed.current) { completed.current = true; onComplete(); } };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -59,8 +61,8 @@ export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVid
         onLoadedMetadata={(event) => {
           event.currentTarget.playbackRate = playbackRate;
         }}
-        onEnded={onComplete}
-        onError={onComplete}
+        onEnded={finish}
+        onError={finish}
       />
       <canvas ref={canvasRef} width={640} height={360} aria-hidden="true" />
     </div>

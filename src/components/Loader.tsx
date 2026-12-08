@@ -6,8 +6,8 @@ import { IntroVideoInk } from "./IntroVideoInk";
 import { usePortfolioStore } from "../store/portfolioStore";
 
 const EXIT_DURATION = 330;
-const PLAYBACK_MULTIPLIER = 2;
-const HINDI_SPEED = 1.2 * PLAYBACK_MULTIPLIER;
+const PLAYBACK_MULTIPLIER = 1.2;
+const HINDI_SPEED = PLAYBACK_MULTIPLIER;
 const CLIPS = { hello: "/greeting-hello.mp4", welcome: "/greeting-welcome.mp4" };
 
 interface LoaderProps {
@@ -29,7 +29,7 @@ export function Loader({ ready }: LoaderProps) {
 
   useEffect(() => {
     if (booted) return;
-    const timer = window.setTimeout(boot, reducedMotion ? 430 : 10000);
+    const timer = window.setTimeout(boot, reducedMotion ? 430 : 25000);
     return () => window.clearTimeout(timer);
   }, [boot, booted, reducedMotion]);
 

@@ -142,7 +142,7 @@ export default function App() {
         {/* A lightweight sky is visible immediately while the 3D chunk/GPU
             starts, then unmounts so it cannot compete with WebGL for frames. */}
         {showFallback && <FallbackBackground fadeOut={sceneReady && webgl && !professionalMode} />}
-        {webgl && !professionalMode ? (
+        {booted && webgl && !professionalMode ? (
           <Suspense fallback={null}>
             <UniverseCanvas onReady={() => setSceneReady(true)} booted={booted} />
           </Suspense>
