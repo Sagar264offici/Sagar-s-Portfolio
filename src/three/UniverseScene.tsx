@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { CareerSun } from "./CareerSun";
@@ -44,6 +44,13 @@ export function UniverseScene() {
   const quality = usePortfolioStore((s) => s.quality);
   const reduced = usePortfolioStore((s) => s.reducedMotion);
   const settings = qualitySettings(quality, reduced);
+  // Mount the main worlds first, then add outer worlds in small batches.
+  const [visibleCount, setVisibleCount] = useState(Math.min(9, bodyDefs.length));
+  useEffect(() => {
+    if (visibleCount >= bodyDefs.length) return;
+    const timer = window.setTimeout(() => setVisibleCount((count) => Math.min(count + 4, bodyDefs.length)), 180);
+    return () => window.clearTimeout(timer);
+  }, [visibleCount]);
 
   useEffect(() => {
     // Keep the first paint lean: load the sun first, then progressively fill
@@ -84,14 +91,14 @@ export function UniverseScene() {
       <CareerSun />
       <OrbitRings />
       <PlanetDriver />
-      {bodyDefs.map((def) => (
+      {bodyDefs.slice(0, visibleCount).map((def) => (
         <Planet key={def.key} def={def} />
       ))}
 
       <BlackHole position={[-48, 9, -54]} />
 
       {/* keep every world out of its neighbors — a mesh collider for the solar system */}
-      <OrbitCollider />
+      {visibleCount >= bodyDefs.length && <OrbitCollider />}
 
       {/* the station — glides from the hero corner to a berth beside About */}
       <SpaceStation />

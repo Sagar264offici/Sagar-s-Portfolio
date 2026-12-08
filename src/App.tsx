@@ -26,8 +26,7 @@ import { useGithubData } from "./hooks/useGithubData";
 import { usePortfolioStore } from "./store/portfolioStore";
 import { audio } from "./lib/audio";
 
-// Do not download the heavyweight WebGL scene during the greeting.
-// React.lazy requests it only after the splash exits and booted becomes true.
+// Prepare the 3D scene behind the greeting, without a continuous render loop.
 const UniverseCanvas = lazy(() =>
   import("./three/UniverseCanvas").then((m) => ({ default: m.UniverseCanvas }))
 );
@@ -41,6 +40,14 @@ export default function App() {
   const booted = usePortfolioStore((s) => s.booted);
   const setReducedMotion = usePortfolioStore((s) => s.setReducedMotion);
   const [sceneReady, setSceneReady] = useState(false);
+  const [prepareScene, setPrepareScene] = useState(false);
+
+  useEffect(() => {
+    if (!webgl || professionalMode) return;
+    // Give the greeting its first paint before starting the heavy scene.
+    const timer = window.setTimeout(() => setPrepareScene(true), 450);
+    return () => window.clearTimeout(timer);
+  }, [webgl, professionalMode]);
   const [showFallback, setShowFallback] = useState(true);
   const [portraitReady, setPortraitReady] = useState(false);
 
@@ -142,7 +149,7 @@ export default function App() {
         {/* A lightweight sky is visible immediately while the 3D chunk/GPU
             starts, then unmounts so it cannot compete with WebGL for frames. */}
         {showFallback && <FallbackBackground fadeOut={sceneReady && webgl && !professionalMode} />}
-        {booted && webgl && !professionalMode ? (
+        {(prepareScene || booted) && webgl && !professionalMode ? (
           <Suspense fallback={null}>
             <UniverseCanvas onReady={() => setSceneReady(true)} booted={booted} />
           </Suspense>

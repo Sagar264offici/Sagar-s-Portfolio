@@ -32,7 +32,7 @@ export function UniverseCanvas({ onReady, booted }: Props) {
   const settings = qualitySettings(quality, reduced);
   // Phones get a hard DPR cap — full-res pixels on a 120Hz panel cost more
   // than the scene's visual payoff there.
-  const dprMax = isTouchDevice() ? 1.5 : reduced ? 1.5 : 2;
+  const dprMax = !booted ? 1 : isTouchDevice() ? 1.5 : reduced ? 1.5 : 2;
 
   // Keep the scene in demand mode while the HTML splash is visible. Texture
   // downloads can complete without driving a continuous startup render loop.
@@ -58,7 +58,7 @@ export function UniverseCanvas({ onReady, booted }: Props) {
       <UniverseScene />
       <SceneFirstFrame onReady={onReady} />
 
-      {settings.postprocessing && (
+      {booted && settings.postprocessing && (
         <EffectComposer multisampling={reduced || quality === "low" || quality === "medium" ? 0 : 2}>
           <Bloom
             intensity={settings.bloomIntensity * 0.85}
