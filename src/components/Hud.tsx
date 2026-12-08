@@ -26,8 +26,6 @@ export function Hud() {
 
   return (
     <>
-<<<<<<< HEAD
-=======
       <div className="hud" aria-hidden>
         <div className="row">
           <span className="dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--green)", boxShadow: "0 0 8px var(--green)" }} />
@@ -48,7 +46,6 @@ export function Hud() {
         <span>UNIVERSE MAP {pct}%</span>
       </div>
 
->>>>>>> 228bdbd (hacakthon added)
       {secret && (
         <div className="secret-badge" role="status">
           DEV SECRET MODE

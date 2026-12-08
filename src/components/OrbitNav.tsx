@@ -1,11 +1,6 @@
 import { useState, type CSSProperties } from "react";
-<<<<<<< HEAD
 import { Orbit, X } from "lucide-react";
-import { bodyDefs, type BodyDef } from "../three/bodyData";
-=======
-import { Orbit, RotateCw, X } from "lucide-react";
 import { bodyDefs, orbitKinds, type BodyDef } from "../three/bodyData";
->>>>>>> 228bdbd (hacakthon added)
 import { scrollToSection, usePortfolioStore } from "../store/portfolioStore";
 import { audio } from "../lib/audio";
 import { TechLogoMark } from "./techLogos";

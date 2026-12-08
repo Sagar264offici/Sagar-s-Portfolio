@@ -52,15 +52,8 @@ export function FallbackBackground({ fadeOut = false }: FallbackBackgroundProps)
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
-      const now = performance.now();
       for (const s of stars) {
-<<<<<<< HEAD
         const tw = 0.5 + Math.sin(s.x * 100) * 0.2;
-=======
-        s.y += s.speed * 0.016 * 60 * 0.001;
-        if (s.y > 1.02) s.y = -0.02;
-        const tw = 0.5 + Math.sin((s.x * 100 + now * 0.001 * s.speed * 200) % (Math.PI * 2)) * 0.35;
->>>>>>> 228bdbd (hacakthon added)
         ctx.globalAlpha = 0.35 + tw * 0.5;
         ctx.fillStyle = s.c;
         ctx.beginPath();
