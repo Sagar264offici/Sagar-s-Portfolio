@@ -21,7 +21,6 @@ export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVid
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
-    const { width, height } = canvas;
     let frame = 0;
     let lastTime = -1;
 
@@ -30,6 +29,15 @@ export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVid
     const draw = () => {
       if (video.readyState >= 2 && video.currentTime !== lastTime) {
         lastTime = video.currentTime;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.min(1920, Math.max(video.videoWidth, Math.round(canvas.clientWidth * dpr)));
+        const height = Math.round(width * 9 / 16);
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(video, 0, 0, width, height);
         const image = ctx.getImageData(0, 0, width, height);
         const pixels = image.data;
@@ -38,7 +46,8 @@ export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVid
           pixels[i] = 245;
           pixels[i + 1] = 238;
           pixels[i + 2] = 224;
-          pixels[i + 3] = (luma - 40) * 1.36;
+          const alpha = Math.max(0, Math.min(1, (luma - 55) / 105));
+          pixels[i + 3] = Math.round(255 * alpha * alpha * (3 - 2 * alpha));
         }
         ctx.putImageData(image, 0, 0);
       }

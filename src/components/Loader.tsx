@@ -7,7 +7,7 @@ import { usePortfolioStore } from "../store/portfolioStore";
 
 const EXIT_DURATION = 330;
 const PLAYBACK_MULTIPLIER = 1.2;
-const HINDI_SPEED = PLAYBACK_MULTIPLIER;
+const HINDI_SPEED = 2.4;
 const CLIPS = { hello: "/greeting-hello.mp4", welcome: "/greeting-welcome.mp4" };
 
 interface LoaderProps {
@@ -35,7 +35,7 @@ export function Loader({ ready }: LoaderProps) {
 
   useEffect(() => {
     if (booted || !namasteDrawn) return;
-    const timer = window.setTimeout(() => setScene("welcome"), 520 / HINDI_SPEED);
+    const timer = window.setTimeout(() => setScene("welcome"), 320 / HINDI_SPEED);
     return () => window.clearTimeout(timer);
   }, [booted, namasteDrawn]);
 
