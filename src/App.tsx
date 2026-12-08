@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { FallbackBackground } from "./components/FallbackBackground";
 import { Loader } from "./components/Loader";
 import { Navbar } from "./components/Navbar";
@@ -26,10 +26,16 @@ import { useGithubData } from "./hooks/useGithubData";
 import { usePortfolioStore } from "./store/portfolioStore";
 import { audio } from "./lib/audio";
 
-// Prepare the 3D scene behind the greeting, without a continuous render loop.
-const UniverseCanvas = lazy(() =>
-  import("./three/UniverseCanvas").then((m) => ({ default: m.UniverseCanvas }))
-);
+// Keep the expensive renderer isolated from the portfolio content.
+const importUniverse = () => import("./three/UniverseCanvas");
+const UniverseCanvas = lazy(() => importUniverse().then((m) => ({ default: m.UniverseCanvas })));
+
+class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onFailure(); }
+  render() { return this.state.failed ? null : this.props.children; }
+}
 
 export default function App() {
   const soundOn = usePortfolioStore((s) => s.soundOn);
@@ -44,10 +50,21 @@ export default function App() {
 
   useEffect(() => {
     if (!webgl || professionalMode) return;
-    // Give the greeting its first paint before starting the heavy scene.
-    const timer = window.setTimeout(() => setPrepareScene(true), 450);
+    // Fetch code and the first texture during the intro, but do not mount WebGL yet.
+    const timer = window.setTimeout(() => {
+      void importUniverse().then(() => import("./three/realTextures")).then((m) => {
+        m.loadRealTexture("sun");
+        m.loadRealTexture("earth");
+      }).catch(() => undefined);
+    }, 1200);
     return () => window.clearTimeout(timer);
   }, [webgl, professionalMode]);
+
+  useEffect(() => {
+    if (!booted || !webgl || professionalMode) return;
+    const timer = window.setTimeout(() => setPrepareScene(true), 500);
+    return () => window.clearTimeout(timer);
+  }, [booted, webgl, professionalMode]);
   const [showFallback, setShowFallback] = useState(true);
   const [portraitReady, setPortraitReady] = useState(false);
 
@@ -149,10 +166,12 @@ export default function App() {
         {/* A lightweight sky is visible immediately while the 3D chunk/GPU
             starts, then unmounts so it cannot compete with WebGL for frames. */}
         {showFallback && <FallbackBackground fadeOut={sceneReady && webgl && !professionalMode} />}
-        {(prepareScene || booted) && webgl && !professionalMode ? (
-          <Suspense fallback={null}>
-            <UniverseCanvas onReady={() => setSceneReady(true)} booted={booted} />
-          </Suspense>
+        {prepareScene && booted && webgl && !professionalMode ? (
+          <SceneBoundary onFailure={() => setSceneReady(false)}>
+            <Suspense fallback={null}>
+              <UniverseCanvas onReady={() => setSceneReady(true)} booted={booted} />
+            </Suspense>
+          </SceneBoundary>
         ) : null}
       </div>
 

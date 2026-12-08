@@ -45,10 +45,10 @@ export function UniverseScene() {
   const reduced = usePortfolioStore((s) => s.reducedMotion);
   const settings = qualitySettings(quality, reduced);
   // Mount the main worlds first, then add outer worlds in small batches.
-  const [visibleCount, setVisibleCount] = useState(Math.min(9, bodyDefs.length));
+  const [visibleCount, setVisibleCount] = useState(Math.min(3, bodyDefs.length));
   useEffect(() => {
     if (visibleCount >= bodyDefs.length) return;
-    const timer = window.setTimeout(() => setVisibleCount((count) => Math.min(count + 4, bodyDefs.length)), 180);
+    const timer = window.setTimeout(() => setVisibleCount((count) => Math.min(count + 2, bodyDefs.length)), 300);
     return () => window.clearTimeout(timer);
   }, [visibleCount]);
 

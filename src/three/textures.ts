@@ -170,7 +170,7 @@ function splotch(data: Uint8ClampedArray, w: number, h: number, cx: number, cy: 
 }
 
 export function createPlanetTexture(style: PlanetStyle, seed: number, base?: string): THREE.CanvasTexture {
-  const SIZE = 256;
+  const SIZE = 128;
   const [canvas, ctx] = makeCanvas(SIZE);
   const img = ctx.createImageData(SIZE, SIZE);
   const data = img.data;

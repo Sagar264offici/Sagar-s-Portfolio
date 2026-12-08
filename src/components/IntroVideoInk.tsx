@@ -23,14 +23,15 @@ export function IntroVideoInk({ src, label, playbackRate, onComplete }: IntroVid
 
     let frame = 0;
     let lastTime = -1;
+    let lastPaint = -Infinity;
 
     // The reference video has a dark baked-in background. Use luminance
     // as an alpha matte so the live portfolio shows through the lettering.
-    const draw = () => {
-      if (video.readyState >= 2 && video.currentTime !== lastTime) {
+    const draw = (now: number) => {
+      if (now - lastPaint >= 40 && video.readyState >= 2 && video.currentTime !== lastTime) {
+        lastPaint = now;
         lastTime = video.currentTime;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const width = Math.min(1920, Math.max(video.videoWidth, Math.round(canvas.clientWidth * dpr)));
+        const width = Math.min(960, Math.max(480, video.videoWidth || 640));
         const height = Math.round(width * 9 / 16);
         if (canvas.width !== width || canvas.height !== height) {
           canvas.width = width;
