@@ -54,7 +54,6 @@ export function Skills() {
             <span className="sr-name">
               <TechLogoMark name={skill.name} size={15} />
               {skill.name}
-              {skill.confidence !== undefined && <span className="conf">{Math.round(skill.confidence * 100)}%</span>}
             </span>
             <span className="sr-note">{skill.note}</span>
           </div>
@@ -67,14 +66,10 @@ export function Skills() {
     <section id="skills" className="section" style={{ alignItems: "flex-start" }}>
       <div className="section-inner">
         <motion.div {...fadeUp} className="section-head">
-          <span className="eyebrow">SKILL SOLAR SYSTEM</span>
+          <span className="eyebrow">SKILLS</span>
           <h2 className="h-xl" style={{ marginTop: 14 }}>
-            What I've shipped with <span className="text-grad">vs what I'm learning</span>
+            Tools I use and what I’m learning
           </h2>
-          <p className="section-sub">
-            My main technologies sit on the inner orbit. The outer orbits cover the tools I build with, my foundations,
-            and what I’m learning. Select any skill to see how I use it.
-          </p>
         </motion.div>
 
         <div className="skills-legend" aria-hidden>
