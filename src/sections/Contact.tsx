@@ -33,13 +33,12 @@ export function Contact() {
     <section id="contact" className="section" style={{ alignItems: "flex-start" }}>
       <div className="section-inner">
         <motion.div {...fadeUp} className="section-head">
-          <span className="eyebrow">GET IN TOUCH</span>
+          <span className="eyebrow">CONTACT</span>
           <h2 className="h-xl" style={{ marginTop: 14 }}>
             Let's <span className="text-grad">talk</span>
           </h2>
           <p className="section-sub">
-            Want to talk about a project, internship, collaboration, or just something nerdy? I'm based in
-            Rishikesh, Uttarakhand and work remotely across India — you can reach me here.
+            Open to internships, web projects and collaborations.
           </p>
         </motion.div>
 
@@ -66,12 +65,8 @@ export function Contact() {
         <motion.div {...fadeUp} className="contact-bottom-row" style={{ marginTop: "var(--sp-6)", display: "flex", flexWrap: "wrap", gap: "var(--sp-4)", alignItems: "center" }}>
           <div className="glass corner-lines" style={{ padding: "var(--sp-5)", flex: "1 1 320px", maxWidth: 460 }}>
             <div className="eyebrow" style={{ marginBottom: 8 }}>
-              PAPERS
+              RÉSUMÉ
             </div>
-            <p className="muted" style={{ margin: "0 0 14px", fontSize: "var(--text-sm)" }}>
-              Résumé slot is live. Drop <span className="mono" style={{ color: "var(--cyan)" }}>/resume.pdf</span> into the
-              project and the button upgrades itself automatically.
-            </p>
             <ResumeGate />
           </div>
 
@@ -79,9 +74,6 @@ export function Contact() {
             <div className="eyebrow" style={{ marginBottom: 8 }}>
               ALTERNATE EMAIL
             </div>
-            <p className="muted" style={{ margin: "0 0 14px", fontSize: "var(--text-sm)" }}>
-              Alternate email — in case the main one doesn't work:
-            </p>
             <a className="btn" href={alternateEmailLink} data-cursor-label="SEND">
               <Mail size={13} /> {alternateEmail}
             </a>
@@ -89,12 +81,10 @@ export function Contact() {
 
           <div className="glass corner-lines" style={{ padding: "var(--sp-5)", flex: "1 1 320px", maxWidth: 460 }}>
             <div className="eyebrow" style={{ marginBottom: 8 }}>
-              COORDINATES
+              LOCATION
             </div>
             <p className="mono" style={{ margin: 0, fontSize: 12, color: "var(--text-2)", letterSpacing: "0.1em", lineHeight: 2 }}>
-              RISHIKESH <span style={{ color: "var(--cyan)" }}>→</span> UTTARAKHAND <span style={{ color: "var(--cyan)" }}>→</span> INDIA
-              <br />
-              <span style={{ color: "var(--text-3)", fontSize: 10 }}>NO HOUSE ADDRESS — DELIBERATE.</span>
+              Rishikesh, Uttarakhand, India
             </p>
           </div>
         </motion.div>

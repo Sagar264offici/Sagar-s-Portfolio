@@ -7,11 +7,9 @@ export function Hackathons() {
         <header className="section-head hackathons-head">
           <p className="eyebrow">HACKATHONS</p>
           <h2 id="hackathons-title" className="hackathons-title">
-            I’m excited to share that I received the{" "}
-            <span className="text-grad">Best Emerging Idea &amp; Future Potential Award</span>{" "}
-            at AlgoNex 1.0 – National Level Hackathon, organised by Maya Devi University, Dehradun,
-            on 27–28 November.
+            Best Emerging Idea &amp; Future Potential Award
           </h2>
+          <p className="section-sub">AlgoNex 1.0, National Level Hackathon · Maya Devi University, Dehradun · 27–28 November</p>
         </header>
 
         <div className="hackathons-gallery">

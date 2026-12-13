@@ -21,27 +21,18 @@ export function About() {
         <div className="about-grid">
           <motion.div {...fadeUp}>
             <div className="section-head">
-              <span className="eyebrow">ABOUT — PERSONNEL FILE</span>
+              <span className="eyebrow">ABOUT</span>
               <h2 className="h-xl" style={{ marginTop: 14 }}>
-                The person behind <span className="text-grad">the code</span>
+                A little about me
               </h2>
             </div>
             <div className="about-copy">
               <p>
-                I'm a BSc IT student from Rishikesh, Uttarakhand. I like building things for the web — mostly interactive
-                projects, sometimes experiments that go a little further than they need to. I enjoy understanding how
-                systems work and turning that into something you can actually click around in.
+                I'm a final-year BSc IT student in Rishikesh. I build web applications with React,
+                JavaScript and TypeScript, and experiment with 3D simulations and game development.
               </p>
               <p>
-                Outside of code, there's cricket, chess, astronomy and game development. Still figuring out which
-                direction to take next. The solar system you're flying through is mapped honestly: the bright planets
-                are things I've shipped with, and the distant ones are things I'm still exploring.
-              </p>
-              <p>
-                I'm Sagar Pathak, a developer based in Rishikesh, Uttarakhand. I build websites and interactive
-                experiences with React, JavaScript and TypeScript — from business sites to real-time apps and 3D
-                work. I collaborate with teams and clients remotely across India, and I'm open to relevant on-site
-                opportunities in Rishikesh, Dehradun, Haridwar, Tehri and Pauri.
+                Outside programming, I enjoy cricket, chess and astronomy.
               </p>
             </div>
             <ul className="about-facts">
@@ -57,20 +48,11 @@ export function About() {
           <motion.div {...fadeUp} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div className="glass corner-lines" style={{ padding: 22 }}>
               <span className="eyebrow" style={{ marginBottom: 10 }}>
-                SYSTEM NOTE
-              </span>
-              <p className="mono" style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.8, margin: 0 }}>
-                The figure beside this panel is a generated 3D character — black-frame spectacles, slightly shorter
-                hair, graphite outfit. Built from primitives, no photograph involved.
-              </p>
-            </div>
-            <div className="glass corner-lines" style={{ padding: 22 }}>
-              <span className="eyebrow" style={{ marginBottom: 10 }}>
                 AVAILABILITY
               </span>
               <p className="mono" style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.8, margin: 0 }}>
-                Final-year BSc IT student, open to internships and collaborative projects. Run{" "}
-                <span style={{ color: "var(--cyan)" }}>'sudo hire-sagar'</span> in the terminal for a surprise.
+                Open to internships, collaborative projects and remote work across India,
+                including on-site opportunities in Uttarakhand.
               </p>
             </div>
           </motion.div>
