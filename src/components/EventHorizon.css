@@ -1,0 +1,138 @@
+.horizon-stage {
+  position: relative;
+  height: 154px;
+  margin-top: calc(-1 * var(--sp-6));
+  text-align: center;
+}
+.horizon-hint {
+  position: absolute;
+  inset: auto 0 12px;
+  margin: 0;
+  font: 11px var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #ffe6c5;
+  pointer-events: none;
+}
+.horizon {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 260px;
+  height: 128px;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+.horizon:modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.horizon::backdrop { background: transparent; }
+.horizon button {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 190px;
+  height: 108px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.horizon button:focus-visible { outline: 2px solid #ffcd91; }
+.horizon button[aria-disabled="true"] { cursor: wait; }
+.horizon-art {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 260px;
+  height: 128px;
+  pointer-events: none;
+  transition: filter .4s, scale .4s;
+}
+.horizon:not(:modal):has(button:hover) .horizon-art { filter: brightness(1.2); scale: 1.07; }
+.horizon-art[data-ready="false"]::before,
+.horizon-art[data-ready="false"]::after {
+  content: "";
+  display: block;
+  position: absolute;
+  margin: auto;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 6px white, 0 0 24px #ffae5d, 0 0 86px #ff872989;
+  border: 3px solid #ffedc3;
+}
+.horizon-art[data-ready="false"]::before {
+  width: 66px;
+  aspect-ratio: 1;
+  background: black;
+}
+.horizon-art[data-ready="false"]::after {
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent, black 35% 65%, transparent);
+  height: 12px;
+  transform: rotate(-5deg);
+  background: linear-gradient(transparent, #ffd599, transparent);
+}
+html:has(.horizon:modal) { overflow: hidden; }
+.collapsing .tech-chip { opacity: 0; transition: opacity .5s; }
+.collapsing .scroll-content > :not(.horizon-stage, .hackathons, .footer) {
+  opacity: 0;
+  transition: opacity .5s;
+}
+html:has(.horizon[data-phase="empty"]) :is(.scroll-content > :not(.horizon-stage), .nav-top, .orbit-nav, .horizon-hint, .tech-chip) {
+  visibility: hidden;
+}
+.horizon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffffa8, currentColor 28%, #090812 76%);
+  translate: -50% -50%;
+  animation: infall 2.2s both ease-in;
+}
+@keyframes infall {
+  from { transform: rotate(0deg) translateX(65vmax); opacity: 0; }
+  25% { opacity: 1; }
+  65% { transform: rotate(100deg) translateX(32vmin); }
+  to { transform: rotate(245deg) translateX(0) scale(0); }
+}
+
+/* Align with the 9:16 gallery split, away from the sun at screen centre. */
+@media (min-width: 800px) {
+  .horizon-stage {
+    width: min(var(--content-w), calc(100% - 2 * var(--sp-6)));
+    margin-inline: auto;
+  }
+  .horizon:not(:modal), .horizon-hint { right: 28%; }
+}
+.horizon-hint { text-shadow: 0 1px 3px #13101d, 0 0 6px #13101d; }
+.horizon:not(:modal) button::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -36px;
+}
+html:has(.horizon[data-phase="empty"]) .canvas-wrap {
+  opacity: 1;
+  animation: sky-return .65s ease-out;
+}
+@keyframes sky-return { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .horizon-art { transition: none; }
+  html:has(.horizon[data-phase="empty"]) .canvas-wrap { animation: none; }
+}
+html[data-pro="1"]:has(.horizon[data-phase="empty"]) .canvas-wrap::after { display: none; }

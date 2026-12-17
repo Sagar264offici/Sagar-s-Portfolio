@@ -1,6 +1,5 @@
-import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { usePortfolioStore } from "../store/portfolioStore";
 import { clamp, smoothstep } from "../lib/utils";
@@ -13,35 +12,6 @@ const ABOUT_POS = new THREE.Vector3(9, 2.05, -8);
 // scratch target — allocating a Vector3 every frame churns the GC
 const _stationTarget = new THREE.Vector3();
 
-class ModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
-
-/* Real GLB — fits the model's height to a fixed size and centers it. */
-function StationModel({ src, height }: { src: string; height: number }) {
-  const { scene } = useGLTF(src);
-  const obj = useMemo(() => {
-    const clone = scene.clone(true);
-    const box = new THREE.Box3().setFromObject(clone);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const s = size.y > 0 ? height / size.y : 1;
-    clone.scale.setScalar(s);
-    clone.position.copy(center).multiplyScalar(-s);
-    clone.updateMatrixWorld(true);
-    return clone;
-  }, [scene, height]);
-  return <primitive object={obj} />;
-}
-
-/* Procedural stand-in until the real GLB lands — a stylized station:
-   a truss with central modules, solar arrays and a glowing cupola. */
 function ProceduralStation() {
   return (
     <group>
@@ -121,11 +91,7 @@ export function SpaceStation() {
   return (
     <group ref={group} scale={1.5}>
       <group ref={spin}>
-        <ModelBoundary fallback={<ProceduralStation />}>
-          <Suspense fallback={<ProceduralStation />}>
-            <StationModel src="/models/spacestation.glb" height={2.4} />
-          </Suspense>
-        </ModelBoundary>
+        <ProceduralStation />
       </group>
     </group>
   );

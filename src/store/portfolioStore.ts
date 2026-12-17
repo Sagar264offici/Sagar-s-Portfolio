@@ -62,6 +62,8 @@ export interface ContributionDay {
 
 interface PortfolioState {
   // boot / intro
+  collapseStart: number | null;
+  universeGone: boolean;
   booted: boolean;
   introSeen: boolean;
   boot: () => void;
@@ -140,6 +142,8 @@ function readStoredFlag(key: string): boolean {
 const initialReduced = readStoredFlag("sp-reduced-motion") || (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 export const usePortfolioStore = create<PortfolioState>((set, get) => ({
+  collapseStart: null,
+  universeGone: false,
   booted: false,
   introSeen: readStoredFlag("sp-intro-seen"),
   boot: () => set({ booted: true }),

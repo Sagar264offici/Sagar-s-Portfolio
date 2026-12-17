@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { CareerSun } from "./CareerSun";
@@ -22,16 +22,35 @@ const TAU = Math.PI * 2;
 
 /* One frame callback drives every world. Orbital math, hover scale and
    cloud spin are identical to the old per-planet useFrame hooks. */
-function PlanetDriver() {
-  useFrame((_, delta) => {
+function SolarSystem({ visibleCount }: { visibleCount: number }) {
+  const system = useRef<THREE.Group>(null);
+  useFrame(({ camera }, delta) => {
     const st = usePortfolioStore.getState();
     // manual spin: the ROTATE slider rotates the whole system on demand
     const spin = (st.orbitSpin / 360) * TAU;
     // scroll spin: motion comes from the worlds moving past the camera
     const scrollSpin = st.reducedMotion ? 0 : st.scrollProgress * SCROLL_SPIN_TURNS * TAU;
-    stepPlanets(delta, spin, scrollSpin, st.hoveredPlanet, st.reducedMotion);
+    const elapsed = st.collapseStart === null || st.reducedMotion
+      ? 0 : (performance.now() - st.collapseStart) / 1000;
+    stepPlanets(delta, spin, scrollSpin, st.hoveredPlanet, st.reducedMotion, elapsed);
+    if (!elapsed || !system.current) return;
+    const group = system.current;
+    const t = THREE.MathUtils.smoothstep(elapsed, 0.55, 3);
+    // Tilt the orbital plane into view and aim at the viewport centre.
+    group.position.set(0, 0, -19).applyQuaternion(camera.quaternion).add(camera.position).multiplyScalar(t);
+    group.rotation.set(t * 0.68, 0, t * 1.6);
+    group.scale.setScalar(1 - THREE.MathUtils.smoothstep(elapsed, 1.4, 3));
+    group.visible = elapsed < 3;
   });
-  return null;
+  return (
+    <group ref={system}>
+      <CareerSun />
+      <OrbitRings />
+      {bodyDefs.slice(0, visibleCount).map(def => <Planet key={def.key} def={def} />)}
+      <BlackHole position={[-48, 9, -54]} />
+      <SpaceStation />
+    </group>
+  );
 }
 
 function CameraProbe() {
@@ -88,20 +107,10 @@ export function UniverseScene() {
       <Nebula />
       <Starfield count={settings.starCount} />
       <Dust count={settings.dustCount} reduced={reduced} />
-      <CareerSun />
-      <OrbitRings />
-      <PlanetDriver />
-      {bodyDefs.slice(0, visibleCount).map((def) => (
-        <Planet key={def.key} def={def} />
-      ))}
-
-      <BlackHole position={[-48, 9, -54]} />
+      <SolarSystem visibleCount={visibleCount} />
 
       {/* keep every world out of its neighbors — a mesh collider for the solar system */}
       {visibleCount >= bodyDefs.length && <OrbitCollider />}
-
-      {/* the station — glides from the hero corner to a berth beside About */}
-      <SpaceStation />
 
       <CameraRig />
       <CameraProbe />

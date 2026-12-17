@@ -19,6 +19,7 @@ import { Hobbies } from "./sections/Hobbies";
 import { Contact } from "./sections/Contact";
 import { Hackathons } from "./sections/Hackathons";
 import { Footer } from "./sections/Footer";
+import { EventHorizon } from "./components/EventHorizon";
 import { WarpDrive } from "./components/WarpDrive";
 import { useLenis } from "./hooks/useLenis";
 import { useKonami } from "./hooks/useKonami";
@@ -38,6 +39,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
 }
 
 export default function App() {
+  const universeGone = usePortfolioStore(s => s.universeGone);
   const soundOn = usePortfolioStore((s) => s.soundOn);
   const professionalMode = usePortfolioStore((s) => s.professionalMode);
   const secretMode = usePortfolioStore((s) => s.secretMode);
@@ -165,8 +167,8 @@ export default function App() {
       <div className="canvas-wrap">
         {/* A lightweight sky is visible immediately while the 3D chunk/GPU
             starts, then unmounts so it cannot compete with WebGL for frames. */}
-        {showFallback && <FallbackBackground fadeOut={sceneReady && webgl && !professionalMode} />}
-        {prepareScene && booted && webgl && !professionalMode ? (
+        {(universeGone || showFallback) && <FallbackBackground fadeOut={!universeGone && sceneReady && webgl && !professionalMode} />}
+        {!universeGone && prepareScene && booted && webgl && !professionalMode ? (
           <SceneBoundary onFailure={() => setSceneReady(false)}>
             <Suspense fallback={null}>
               <UniverseCanvas onReady={() => setSceneReady(true)} booted={booted} />
@@ -189,6 +191,7 @@ export default function App() {
         <Hobbies />
         <Contact />
         <Hackathons />
+        <EventHorizon />
         <Footer />
         <WarpDrive />
       </main>

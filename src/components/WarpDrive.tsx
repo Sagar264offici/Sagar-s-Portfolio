@@ -108,8 +108,9 @@ export function WarpDrive() {
     );
   }, []);
 
+  const collapsing = usePortfolioStore(s => s.collapseStart !== null);
   const showWebGPU =
-    near && inView && !failed && webgpu && !reducedMotion;
+    !collapsing && near && inView && !failed && webgpu && !reducedMotion;
 
   return (
     <section

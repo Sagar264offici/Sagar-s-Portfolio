@@ -40,7 +40,8 @@ export function stepPlanets(
   spin: number,
   scrollSpin: number,
   hovered: string | null,
-  reduced: boolean
+  reduced: boolean,
+  elapsed: number
 ): void {
   for (const p of planets) {
     const orbit = getOrbitState(p.def.key);
@@ -53,6 +54,14 @@ export function stepPlanets(
       Math.sin(a * p.bobFreq + p.bobPhase) * p.bobAmp,
       Math.sin(a) * p.def.ring
     );
+
+    if (elapsed > 0) {
+      const delay = 0.45 + p.def.ring * 0.024;
+      const fall = THREE.MathUtils.smoothstep(elapsed, delay, delay + 1.75);
+      p.group.position.multiplyScalar(1 - fall);
+      p.group.position.applyAxisAngle(THREE.Object3D.DEFAULT_UP, -fall * 2.6);
+      p.group.visible = fall < 1;
+    }
 
     if (!reduced) {
       if (p.core) p.core.rotation.y += delta * 0.08;
