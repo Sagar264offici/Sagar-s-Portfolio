@@ -25,6 +25,7 @@ simulations with React, JavaScript and TypeScript, and is open to remote work ac
 
 ## Projects (LIVE / PROTOTYPE)
 
+- [Chimera Hunt](https://chimerahunt.vercel.app/) is Sagar Pathak’s first officially released Unity game, a multiplayer prop hunt for browsers, Android, Windows and macOS.
 - [SPDC Quiz Battle — real-time quiz platform](https://spdcquiz.vercel.app/): React + TypeScript + Upstash Redis real-time quiz. Source: https://github.com/Sagar264offici/QuizBattle
 - [Rishikesh Greens Cafe — restaurant website concept](https://rishikesh-greens-cafe.vercel.app/): responsive cafe site. Source: https://github.com/Sagar264offici/01_Restraunt_Web_Project
 - [Daitya Legion — cricket team landing page](https://daitya-legion.vercel.app/): team branding landing page. Source: https://github.com/Sagar264offici/Daitya_Legion_Landing_Page

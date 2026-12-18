@@ -685,6 +685,54 @@
   transition: transform var(--speed-med) var(--ease-out), border-color var(--speed-med), box-shadow var(--speed-med);
 }
 
+.proj-release {
+  container-type: inline-size;
+}
+
+.release-art {
+  width: 128px;
+  align-self: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.release-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proj-release .proj-actions {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 840px) {
+  .proj-release {
+    grid-column: span 2;
+  }
+}
+
+@container (min-width: 580px) {
+  .proj-release .proj-card.glass.card-spotlight {
+    padding-right: 40%;
+  }
+
+  .release-art {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(32%, 240px);
+  }
+
+  .proj-release h3 {
+    font-size: clamp(28px, 5cqi, 40px);
+  }
+}
+
 .proj-card:hover {
   transform: translateY(-4px);
   border-color: var(--line-strong);

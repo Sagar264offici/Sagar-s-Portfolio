@@ -4,7 +4,8 @@ export type ProjectCategory =
   | "Cricket Team / Community Web Experience"
   | "Clinic Management / Service Website Prototype"
   | "3D Interactive Simulation"
-  | "Music Experience";
+  | "Music Experience"
+  | "Multiplayer Game";
 
 export interface Project {
   id: string;
@@ -12,7 +13,8 @@ export interface Project {
   slug: string;
   description: string;
   purpose: string;
-  whyBuilt: string;
+  whyBuilt?: string;
+  release?: { artwork: string; downloads: string };
   category: ProjectCategory;
   technologies: string[];
   liveUrl: string;
@@ -20,13 +22,36 @@ export interface Project {
   status: "LIVE" | "PROTOTYPE" | "EXPERIMENT";
   visualTheme: string;
   /** icon key rendered on the floating 3D planet chip */
-  icon: "quiz" | "cafe" | "legion" | "dentist" | "cricket" | "music" | "package";
+  icon: "quiz" | "cafe" | "legion" | "dentist" | "cricket" | "music" | "package" | "game";
   featured: boolean;
   capabilities: string[];
   emphasis: string[];
 }
 
 export const projects: Project[] = [
+  {
+    id: "chimera-hunt",
+    slug: "chimera-hunt",
+    title: "Chimera Hunt",
+    category: "Multiplayer Game",
+    description:
+      "My first officially released Unity game. Disguise yourself as a prop or hunt down your friends across four maps.",
+    purpose:
+      "In this multiplayer game of hide-and-seek, props can drop decoys and freeze in place. A whistle gives away their position, and the teams swap roles over four rounds.",
+    technologies: ["Unity", "C#", "WebGL"],
+    liveUrl: "https://chimerahunt.vercel.app/play-online.html",
+    githubUrl: "https://github.com/Sagar264offici/chimera-hunt-releases",
+    release: {
+      artwork: "/chimera-hunt.webp",
+      downloads: "https://chimerahunt.vercel.app/#downloads",
+    },
+    status: "LIVE",
+    visualTheme: "amber",
+    icon: "game",
+    featured: true,
+    capabilities: ["48 disguises across four maps", "Play in your browser", "Download for Android, Windows or macOS"],
+    emphasis: ["Unity", "C#", "multiplayer"],
+  },
   {
     id: "spdc-quiz-battle",
     title: "SPDC Quiz Battle",

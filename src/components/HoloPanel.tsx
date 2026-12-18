@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ExternalLink, Github, Music, X } from "lucide-react";
+import { Download, ExternalLink, Github, Music, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePortfolioStore } from "../store/portfolioStore";
 import { getProjectById } from "../data/projects";
@@ -97,10 +97,12 @@ export function HoloPanel() {
                     <h4>WHAT IT DOES</h4>
                     <p>{project.purpose}</p>
                   </div>
-                  <div className="pp-block">
-                    <h4>WHY I BUILT IT</h4>
-                    <p>{project.whyBuilt}</p>
-                  </div>
+                  {project.whyBuilt && (
+                    <div className="pp-block">
+                      <h4>WHY I BUILT IT</h4>
+                      <p>{project.whyBuilt}</p>
+                    </div>
+                  )}
                   {project.id !== "nightlight" && (
                     <div className="pp-block">
                       <h4>TECH STACK</h4>
@@ -124,12 +126,12 @@ export function HoloPanel() {
                 <div className="pp-actions">
                   {project.liveUrl && (
                     <a className="btn btn-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer" data-cursor-label="LAUNCH">
-                      {project.id === "nightlight" ? "ENTER NIGHTLIGHT" : "LAUNCH LIVE PROJECT"} <ExternalLink size={14} />
+                      {project.release ? "PLAY ONLINE" : project.id === "nightlight" ? "ENTER NIGHTLIGHT" : "LAUNCH LIVE PROJECT"} <ExternalLink size={14} />
                     </a>
                   )}
-                  {project.githubUrl && (
-                    <a className="btn" href={project.githubUrl} target="_blank" rel="noopener noreferrer" data-cursor-label="CODE">
-                      <Github size={14} /> OPEN SOURCE
+                  {(project.release || project.githubUrl) && (
+                    <a className="btn" href={project.release?.downloads ?? project.githubUrl} target="_blank" rel="noopener noreferrer" data-cursor-label={project.release ? "GET" : "CODE"}>
+                      {project.release ? <><Download size={14} /> DOWNLOADS</> : <><Github size={14} /> OPEN SOURCE</>}
                     </a>
                   )}
                 </div>

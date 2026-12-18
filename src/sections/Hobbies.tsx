@@ -92,9 +92,9 @@ export function Hobbies() {
               <span className="eyebrow" style={{ color: "var(--violet)" }}>
                 LEARNING IN PROGRESS
               </span>
-              <h3 style={{ margin: "8px 0 4px", fontSize: "var(--text-lg)" }}>Unity · Blender · 3D Experiments</h3>
+              <h3 style={{ margin: "8px 0 4px", fontSize: "var(--text-lg)" }}>Blender · 3D Experiments</h3>
               <p className="muted" style={{ margin: 0, fontSize: "var(--text-sm)", maxWidth: 560 }}>
-                I'm learning these and experimenting with them. Some things are prototypes and some never leave my machine. Nothing shipped yet — but I'm working on it.
+                I use Blender to practice 3D modeling and try out ideas for future projects.
               </p>
             </div>
             <span className="chip" style={{ borderColor: "rgba(139,92,246,0.4)", color: "var(--violet)" }}>

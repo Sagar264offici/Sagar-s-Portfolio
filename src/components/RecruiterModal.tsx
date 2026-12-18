@@ -68,7 +68,7 @@ export function RecruiterModal() {
               </div>
               <div className="qp-item">
                 <div className="qp-k">EXPLORING</div>
-                <div className="qp-v small">Flutter · Unity · Blender</div>
+                <div className="qp-v small">Flutter · Dart · Blender</div>
               </div>
               <div className="qp-item">
                 <div className="qp-k">PROJECTS</div>

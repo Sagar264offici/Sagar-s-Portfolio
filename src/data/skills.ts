@@ -74,6 +74,7 @@ export const skillCategories: SkillCategory[] = [
         projects: [],
         confidence: 0.68,
       },
+      { name: "Unity", tier: "built", note: "Built and released Chimera Hunt for browsers, Android, Windows and macOS.", projects: ["Chimera Hunt"] },
       { name: "Three.js", tier: "built", note: "Built interactive 3D scenes and cameras for the cricket simulation and this portfolio.", projects: ["Cricket Field Simulation", "Sagar Pathak Portfolio"] },
       { name: "Android", tier: "built", note: "Built the Android music experience for NightLight.", projects: ["NightLight"] },
       { name: "Java", tier: "built", note: "Used for the Android side of NightLight.", projects: ["NightLight"] },
@@ -115,7 +116,6 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Flutter", tier: "exploring", note: "Building some cross-platform UI experiments. Still learning the framework.", projects: [], confidence: 0.35 },
       { name: "Dart", tier: "exploring", note: "The language behind Flutter. Learning it alongside the framework.", projects: [], confidence: 0.3 },
-      { name: "Unity", tier: "exploring", note: "Game engine experiments. Some prototypes, nothing released yet.", projects: [], confidence: 0.3 },
       { name: "Blender", tier: "exploring", note: "3D modelling and scene building. Learning the basics.", projects: [], confidence: 0.3 },
     ],
   },

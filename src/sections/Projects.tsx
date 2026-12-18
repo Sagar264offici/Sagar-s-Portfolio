@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { Download, ExternalLink, Github } from "lucide-react";
 import SpotlightCard from "../components/SpotlightCard";
 import { projects } from "../data/projects";
 import { usePortfolioStore } from "../store/portfolioStore";
@@ -59,6 +59,7 @@ export function Projects() {
           {projects.map((p, i) => (
             <motion.div
               key={p.id}
+              className={p.release ? "proj-release" : undefined}
               {...fadeUp}
               transition={{ ...fadeUp.transition, delay: i * 0.06 }}
               style={{ height: "100%" }}
@@ -73,6 +74,11 @@ export function Projects() {
                 <span className="pc-idx">{String(i + 1).padStart(2, "0")}</span>
                 <span className="chip tone-cyan">{p.category}</span>
               </div>
+              {p.release && (
+                <button type="button" className="release-art" aria-label={`View ${p.title} details`}>
+                  <img src={p.release.artwork} width="480" height="480" alt="" loading="lazy" />
+                </button>
+              )}
               <h3>{p.title}</h3>
               <p>{p.description}</p>
               <div className="proj-tags">
@@ -90,19 +96,19 @@ export function Projects() {
                     data-cursor-label="LAUNCH"
                     onClick={() => audio.blip("select")}
                   >
-                    <ExternalLink size={12} /> {p.id === "nightlight" ? "ENTER NIGHTLIGHT" : "LIVE"}
+                    <ExternalLink size={12} /> {p.release ? "PLAY ONLINE" : p.id === "nightlight" ? "ENTER NIGHTLIGHT" : "LIVE"}
                   </a>
                 )}
-                {p.githubUrl && (
+                {(p.release || p.githubUrl) && (
                   <a
                     className="btn btn-sm"
-                    href={p.githubUrl}
+                    href={p.release?.downloads ?? p.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-cursor-label="CODE"
+                    data-cursor-label={p.release ? "GET" : "CODE"}
                     onClick={() => audio.blip("click")}
                   >
-                    <Github size={12} /> GITHUB
+                    {p.release ? <><Download size={12} /> DOWNLOADS</> : <><Github size={12} /> GITHUB</>}
                   </a>
                 )}
               </div>
